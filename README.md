@@ -1,18 +1,30 @@
-# ESP Media
+# ESP Media: ESP32-S3 touchscreen media player firmware
 
-ESP Media is a touchscreen media device firmware for an ESP32-S3 N16R8. It runs on a 320 × 480 portrait, 3.95-inch ILI9488 display with an XPT2046 touch panel, SD-card storage, Wi-Fi, an INMP441 microphone, and a MAX98357A I2S amplifier.
+ESP Media is open-source Arduino firmware that turns an ESP32-S3 board, a 3.95-inch touchscreen, and an SD card into a DIY handheld media device. It plays video and music, shows images, browses the web, runs small Lua apps, and can talk to you through an optional voice assistant.
 
-<!-- Add photos to docs/images/ and uncomment:
-![ESP Media showing its Home screen](docs/images/device-front.jpg)
-![Inside the device: board, display, and audio modules](docs/images/device-inside.jpg)
--->
-_Photos of the assembled device are coming soon._
+It is for makers who want to build their own gadget or reuse parts of the code. You need an ESP32-S3 N16R8 board, a 320 × 480 ILI9488 touch display, a microSD card, an I2S microphone and amplifier, and some wiring; see [Hardware](#hardware) for the full parts list.
+
+<p>
+  <img src="docs/images/home-screen.jpg" width="320" alt="ESP Media handheld ESP32-S3 device showing its home screen with a grid of round app icons">
+  <img src="docs/images/assistant.jpg" width="320" alt="ESP Media voice assistant answering a question in Chinese about the weather in Chongqing">
+</p>
+
+[Watch the demo video on TikTok](https://www.tiktok.com/@twoeightnine_dev/video/7706541080770022677) or see the [project page](https://twoeightnine.xyz/projects/esp-media/).
+
+## What can it do?
+
+- **Play media from an SD card:** MP4/3GP video, MP3 and WAV music, and BMP, PNG, JPEG, GIF, and WebP images.
+- **Go online over Wi-Fi:** a lightweight HTTP/HTTPS web browser and an internet speed test.
+- **Run Lua apps:** copy an app to the SD card and it appears on the home screen, with no firmware upload.
+- **Talk to a voice assistant:** optional, with a self-hosted backend.
+- **Work with a Mac:** USB Drive file transfer and a USB media remote.
+- **Record and train:** a voice recorder and an interval-workout timer.
 
 ## Project status
 
 ESP Media is a personal hobby project in active development, currently at firmware version 0.2.0. It is built and tested on a single hand-wired device, and the macOS-specific features (USB Drive and Mac Remote) are tested only with macOS. Until 1.0, the SD app SDK, on-card formats, and settings may change between minor versions; [CHANGELOG.md](CHANGELOG.md) records these changes. Bug reports, fixes, and ports to other boards are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Features
+## Features in detail
 
 - SD-card browser with folders, pagination, rename/delete actions, thumbnails, and optional PIN-offset protected storage.
 - Read-only paged text viewing for `.txt`, `.json`, `.lua`, and `.config` files, including files in protected storage.
